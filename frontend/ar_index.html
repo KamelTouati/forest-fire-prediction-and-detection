@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ForstsGuard - التنبؤ بحرائق الغابات واكتشافها</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- You might want to add an Arabic font like Cairo for better rendering -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Cairo", "Inter", sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <nav>
+          <div class="logo">
+            <img
+              src="./css/logo.svg"
+              alt="شعار ForestsGuard"
+              style="height: 72px"
+              class="h-8 w-8"
+            />
+            ForstsGuard
+          </div>
+          <ul>
+            <li><a href="ar_index.html">الرئيسية</a></li>
+            <li><a href="ar_index.html#problems">المشاكل</a></li>
+            <li><a href="ar_index.html#solution">الحل</a></li>
+            <li><a href="ar_index.html#advantages">المزايا</a></li>
+            <li><a href="ar_prediction.html">التنبؤ</a></li>
+            <li><a href="ar_detection.html">الاكتشاف</a></li>
+          </ul>
+          <div class="language-selector">
+            <button class="lang-btn">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M12.87 15.07L10.33 12.54L12.87 10.01C13.26 9.62 13.26 9 12.87 8.61L12.16 7.9C11.77 7.51 11.14 7.51 10.75 7.9L7.49 11.16C7.1 11.55 7.1 12.18 7.49 12.57L10.75 15.83C11.14 16.22 11.77 16.22 12.16 15.83L12.87 15.07ZM21 12C21 16.97 16.97 21 12 21C7.03 21 3 16.97 3 12C3 7.03 7.03 3 12 3C16.97 3 21 7.03 21 12ZM19 12C19 8.13 15.87 5 12 5C8.13 5 5 8.13 5 12C5 15.87 8.13 19 12 19C15.87 19 19 15.87 19 12Z"
+                  fill="#1DB954"
+                />
+              </svg>
+              العربية
+            </button>
+            <div class="lang-dropdown">
+              <div class="lang-option" data-lang="en">English</div>
+              <div class="lang-option" data-lang="fr">Français</div>
+              <div class="lang-option" data-lang="ar">العربية</div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <p class="pre-heading">- حماية كوكبنا، غابة تلو الأخرى -</p>
+          <h1>احمِ غاباتك بقوة الكشف الذكي</h1>
+          <p class="sub-heading">
+            تستخدم حلول المراقبة المتقدمة من ForstsGuard إنترنت الأشياء والذكاء
+            الاصطناعي والبيانات الفورية للتنبؤ بالحرائق واكتشافها قبل تفاقمها.
+            حسّن أوقات الاستجابة، واحمِ النظم البيئية الحيوية، وعزز الكفاءة
+            التشغيلية.
+          </p>
+          <div class="cta-buttons">
+            <a href="ar_detection.html" class="btn btn-primary"
+              >جرّب الاكتشاف</a
+            >
+            <a href="ar_prediction.html" class="btn btn-secondary"
+              >جرّب التنبؤ</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="problems">
+        <div class="container">
+          <h3 class="section-subtitle">المشاكل الرئيسية</h3>
+          <h2>التهديد الخفي</h2>
+          <p class="section-description">
+            تواجه وكالات إدارة الحرائق ودعاة الحفاظ على البيئة فجوات حرجة في
+            البيانات وتأخيرًا في الحصول على المعلومات. تساعد أنظمة المراقبة
+            البيئية المتصلة من ForstsGuard في تحويل هذه الشكوك إلى قرارات واثقة
+            ومبنية على البيانات.
+          </p>
+          <div class="problem-content">
+            <div class="problem-text">
+              <h4>مراقبة الغابات الشاسعة تبدو مستحيلة</h4>
+              <p>
+                المساحة كبيرة جدًا لتغطيتها، ومراقبة كل شيء يدويًا أمر مرهق وغير
+                فعال. لا يمكنك أن تكون في كل مكان في وقت واحد.
+              </p>
+              <div class="slider-nav">
+                <button>→</button>
+                <button>←</button>
+              </div>
+            </div>
+            <div class="problem-images">
+              <img src="css/bg1.jpg" />
+              <img src="css/bg2.jpg" />
+              <img src="css/bg3.jpg" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="solution">
+        <div class="container">
+          <h3 class="section-subtitle">حلنا</h3>
+          <h2>طريقة أذكى للحماية</h2>
+          <p class="section-description">
+            تمكّن تقنيات ForstsGuard الذكية السلطات من اتخاذ قرارات مبنية على
+            البيانات، وتحسين توزيع الموارد، واعتماد نهج استباقي لإدارة الحرائق.
+          </p>
+
+          <div class="solution-content">
+            <div class="solution-image">
+              <img
+                src="https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+                alt="غابة مع تراكب تكنولوجي"
+              />
+              <div class="tech-overlay">
+                <p>تحليل فوري</p>
+                <p>نمذجة تنبؤية</p>
+                <p>تنبيه فوري</p>
+              </div>
+            </div>
+            <div class="solution-text">
+              <div class="tag">درع ForstsGuard</div>
+              <h3>أكثر من مجرد تقنية</h3>
+              <p>
+                إنها حماية شاملة في متناول يدك، تضمن أن كل مستشعر وكل نقطة
+                بيانات وكل تنبيه يعمل بتناغم لتحقيق أقصى درجات الأمان.
+              </p>
+              <p>
+                يعيد ForstsGuard تعريف إدارة الحرائق من خلال أنظمة ذكية متصلة،
+                ورؤى فورية، ومراقبة دقيقة مصممة خصيصًا للظروف البيئية.
+              </p>
+              <div class="stats">
+                <div class="stat-item">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                    />
+                  </svg>
+                  <p>
+                    <strong>كشف فوري</strong> بفضل نماذج الذكاء الاصطناعي
+                    الفعالة والمُحسَّنة للاستدلال السريع.
+                  </p>
+                </div>
+                <div class="stat-item">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M19 8l-4 4h3c0 3.31-2.69 6-6 6-1.01 0-1.97-.25-2.8-.7l-1.46 1.46C8.97 19.54 10.43 20 12 20c4.42 0 8-3.58 8-8h3l-4-4zM6 12c0-3.31 2.69-6 6-6 1.01 0 1.97.25 2.8.7l1.46-1.46C15.03 4.46 13.57 4 12 4c-4.42 0-8 3.58-8 8H1l4 4 4-4H6z"
+                    />
+                  </svg>
+                  <p>
+                    <strong>تقليل الإنذارات الكاذبة</strong> من خلال التدريب على
+                    فئات غير نارية مثل الضباب ودخان المصانع.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="features">
+        <div class="container">
+          <h3 class="section-subtitle">ميزاتنا</h3>
+          <h2>تقنية متطورة لحماية الغابات</h2>
+          <p class="section-description">
+            اكتشف كيف تجمع ميزات ForstsGuard المبتكرة بين الذكاء الاصطناعي
+            والتعلم الآلي والمراقبة الفورية لإحداث ثورة في إدارة حرائق الغابات.
+          </p>
+
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"
+                  />
+                </svg>
+              </div>
+              <div class="feature-content">
+                <h4>الكشف الفوري عن الحرائق</h4>
+                <p>
+                  حمّل الصور أو مقاطع الفيديو لاكتشاف حرائق الغابات باستخدام
+                  نموذج YOLOv12n المتقدم بدقة 79.1% mAP@0.50.
+                </p>
+                <a href="/frontend/detection.html" class="feature-link"
+                  ><span>←</span> جرب الكشف</a
+                >
+              </div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M4,2H20A2,2 0 0,1 22,4V20A2,2 0 0,1 20,22H4A2,2 0 0,1 2,20V4A2,2 0 0,1 4,2M4,4V20H20V4H4M5,5H19V7H5V5M5,9H19V11H5V9M5,13H19V15H5V13M5,17H19V19H5V17Z"
+                  />
+                </svg>
+              </div>
+              <div class="feature-content">
+                <h4>التنبؤ بمخاطر الحرائق</h4>
+                <p>
+                  تنبأ بمستويات مخاطر الحرائق بناءً على العوامل البيئية باستخدام
+                  نموذج التعلم الآلي المجمّع الخاص بنا.
+                </p>
+                <a href="/frontend/prediction.html" class="feature-link"
+                  ><span>←</span> جرب التنبؤ</a
+                >
+              </div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M11,15H13V17H11V15M11,7H13V13H11V7M12,2C6.47,2 2,6.5 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20Z"
+                  />
+                </svg>
+              </div>
+              <div class="feature-content">
+                <h4>مراقبة على مدار الساعة</h4>
+                <p>
+                  مراقبة مستمرة لمناطق الغابات مع إرسال تنبيهات فورية مباشرة إلى
+                  أجهزتك.
+                </p>
+              </div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M3,13H5.79L10.1,4.79L11.28,13.75L14.5,9.59L17.25,13H21V15H16.25L13.5,11.59L9.72,16.25L8.9,8.21L5.79,15H3V13Z"
+                  />
+                </svg>
+              </div>
+              <div class="feature-content">
+                <h4>سريع ودقيق</h4>
+                <p>
+                  نماذجنا مدربة على مجموعات بيانات متنوعة لتقديم نتائج سريعة
+                  وموثوقة بأقل عدد من الإنذارات الكاذبة.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="how-it-works">
+        <div class="container">
+          <h3 class="section-subtitle">كيف يعمل</h3>
+          <h2>عملية بسيطة، نتائج قوية</h2>
+          <p class="section-description">
+            منصتنا البديهية تجعل كشف حرائق الغابات والتنبؤ بها في متناول الجميع،
+            من حراس الغابات إلى منظمات الحفاظ على البيئة.
+          </p>
+
+          <div class="tabs-container">
+            <div class="tabs">
+              <button class="tab-btn active" data-tab="detection">
+                كشف الحرائق
+              </button>
+              <button class="tab-btn" data-tab="prediction">
+                التنبؤ بالمخاطر
+              </button>
+            </div>
+
+            <div class="tab-content active" id="detection-content">
+              <div class="process-flow">
+                <div class="process-step">
+                  <div class="step-number">1</div>
+                  <div class="step-icon">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z" />
+                    </svg>
+                  </div>
+                  <div class="step-content">
+                    <h4>تحميل الوسائط</h4>
+                    <p>
+                      حمّل صورة أو مقطع فيديو لمنطقة غابات عبر واجهتنا سهلة
+                      الاستخدام.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="process-step">
+                  <div class="step-number">2</div>
+                  <div class="step-icon">
+                    <svg viewBox="0 0 24 24">
+                      <path
+                        d="M12,3C17.5,3 22,6.58 22,11C22,15.42 17.5,19 12,19C10.76,19 9.57,18.82 8.47,18.5C5.55,21 2,21 2,21C4.33,18.67 4.7,17.1 4.75,16.5C3.05,15.07 2,13.13 2,11C2,6.58 6.5,3 12,3M17,12V10H15V12H17M13,12V10H11V12H13M9,12V10H7V12H9Z"
+                      />
+                    </svg>
+                  </div>
+                  <div class="step-content">
+                    <h4>معالجة بالذكاء الاصطناعي</h4>
+                    <p>
+                      يقوم نموذج YOLOv12n الخاص بنا بمعالجة الوسائط باستخدام
+                      خوارزميات رؤية حاسوبية متقدمة.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="process-step">
+                  <div class="step-number">3</div>
+                  <div class="step-icon">
+                    <svg viewBox="0 0 24 24">
+                      <path
+                        d="M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17M12,4.5C7,4.5 2.73,7.61 1,12C2.73,16.39 7,19.5 12,19.5C17,19.5 21.27,16.39 23,12C21.27,7.61 17,4.5 12,4.5Z"
+                      />
+                    </svg>
+                  </div>
+                  <div class="step-content">
+                    <h4>التعرف على الأنماط</h4>
+                    <p>
+                      يتعرف النظام على أنماط الحرائق والدخان، ويحقق دقة 79.1%
+                      (متوسط الدقة).
+                    </p>
+                  </div>
+                </div>
+
+                <div class="process-step">
+                  <div class="step-number">4</div>
+                  <div class="step-icon">
+                    <svg viewBox="0 0 24 24">
+                      <path
+                        d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3M19 19H5V5H19V19M17 17H7V7H17V17Z"
+                      />
+                    </svg>
+                  </div>
+                  <div class="step-content">
+                    <h4>نتائج مرئية</h4>
+                    <p>
+                      تُعرض النتائج مع مربعات محيطة بالحرائق المكتشفة لسهولة
+                      التفسير.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="cta-container">
+                <a href="/frontend/detection.html" class="btn btn-primary"
+                  >جرب كشف الحرائق</a
+                >
+              </div>
+            </div>
+
+            <div class="tab-content" id="prediction-content">
+              <div class="process-flow">
+                <div class="process-step">
+                  <div class="step-number">1</div>
+                  <div class="step-icon">
+                    <svg viewBox="0 0 24 24">
+                      <path
+                        d="M3,5H9V11H3V5M5,7V9H7V7H5M11,7H21V9H11V7M11,15H21V17H11V15M5,13V15H7V13H5M3,13H9V19H3V13Z"
+                      />
+                    </svg>
+                  </div>
+                  <div class="step-content">
+                    <h4>إدخال البيانات</h4>
+                    <p>
+                      أدخل البيانات البيئية (درجة الحرارة، الرطوبة، سرعة الرياح،
+                      إلخ) في نظامنا.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="process-step">
+                  <div class="step-number">2</div>
+                  <div class="step-icon">
+                    <svg viewBox="0 0 24 24">
+                      <path
+                        d="M21,16.5C21,16.88 20.79,17.21 20.47,17.38L12.57,21.82C12.41,21.94 12.21,22 12,22C11.79,22 11.59,21.94 11.43,21.82L3.53,17.38C3.21,17.21 3,16.88 3,16.5V7.5C3,7.12 3.21,6.79 3.53,6.62L11.43,2.18C11.59,2.06 11.79,2 12,2C12.21,2 12.41,2.06 12.57,2.18L20.47,6.62C20.79,6.79 21,7.12 21,7.5V16.5M12,4.15L6.04,7.5L12,10.85L17.96,7.5L12,4.15Z"
+                      />
+                    </svg>
+                  </div>
+                  <div class="step-content">
+                    <h4>تحليل النموذج</h4>
+                    <p>
+                      يقوم نموذج التعلم الآلي المجمّع لدينا بتحليل البيانات
+                      باستخدام خوارزميات متعددة.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="process-step">
+                  <div class="step-number">3</div>
+                  <div class="step-icon">
+                    <svg viewBox="0 0 24 24">
+                      <path
+                        d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3M9 17H7V10H9V17M13 17H11V7H13V17M17 17H15V13H17V17Z"
+                      />
+                    </svg>
+                  </div>
+                  <div class="step-content">
+                    <h4>حساب المخاطر</h4>
+                    <p>
+                      يحسب النظام احتمالية خطر الحريق بناءً على البيانات
+                      التاريخية والحالية.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="process-step">
+                  <div class="step-number">4</div>
+                  <div class="step-icon">
+                    <svg viewBox="0 0 24 24">
+                      <path
+                        d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M16.5,11.5H14V7H10V11.5H7.5L12,16L16.5,11.5Z"
+                      />
+                    </svg>
+                  </div>
+                  <div class="step-content">
+                    <h4>تقييم المخاطر</h4>
+                    <p>
+                      تُظهر النتائج مستوى الخطر من منخفض جدًا إلى مرتفع جدًا مع
+                      توصيات مفصلة.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="cta-container">
+                <a href="/frontend/prediction.html" class="btn btn-primary"
+                  >جرب التنبؤ بالمخاطر</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="advantages">
+        <div class="container">
+          <h3 class="section-subtitle">مزايانا</h3>
+          <h2>مبتكرون بالطبيعة، مصممون للحماية</h2>
+          <p class="section-description">
+            مصممة لتلبية الاحتياجات المتطورة لإدارة الحرائق الحديثة، تدمج حلول
+            ForstsGuard الخبرة الميدانية المثبتة مع التقنيات المتقدمة المتصلة
+            لتعزيز المرونة والأمان.
+          </p>
+          <div class="advantages-grid">
+            <div class="advantage-item">
+              <div class="icon-bg">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"
+                  />
+                </svg>
+              </div>
+              <h4>إنذار مبكر، عندما يهم الأمر</h4>
+              <p>
+                تنبيهات فورية تتكيف مع الظروف عالية الخطورة في الوقت الفعلي.
+              </p>
+            </div>
+            <div class="advantage-item">
+              <div class="icon-bg">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM4 18V6h16v12H4zm6-10H8v2h2v-2zm0 4H8v2h2v-2zm0 4H8v2h2v-2zm8-8h-6v2h6v-2zm0 4h-6v2h6v-2zm0 4h-6v2h6v-2z"
+                  />
+                </svg>
+              </div>
+              <h4>غابات تتواصل</h4>
+              <p>بيانات حية عن درجة حرارة الهواء والرطوبة ومستويات الرياح.</p>
+            </div>
+            <div class="advantage-item">
+              <div class="icon-bg">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6h-6z"
+                  />
+                </svg>
+              </div>
+              <h4>تنبؤي، وليس تفاعليًا</h4>
+              <p>
+                تحليلات تنبؤية للبقاء متقدمًا على ظروف الحرائق عالية الخطورة.
+              </p>
+            </div>
+            <div class="advantage-item">
+              <div class="icon-bg">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"
+                  />
+                </svg>
+              </div>
+              <h4>تحكم من أي مكان</h4>
+              <p>راقب شبكتك بالكامل عن بعد بنقرة واحدة.</p>
+            </div>
+            <div class="advantage-item">
+              <div class="icon-bg">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M17.63 7H6.37C3.96 7 2 9.24 2 12s1.96 5 4.37 5h11.26c2.41 0 4.37-2.24 4.37-5s-1.96-5-4.37-5zM7.24 14.46l-2.57-2.57.7-.7 1.87 1.87 3.52-3.52.7.7-4.22 4.22z"
+                  />
+                </svg>
+              </div>
+              <h4>دقة متناهية</h4>
+              <p>استخدام محسن للبيانات لتحقيق دقة وكفاءة موقعية أكبر.</p>
+            </div>
+            <div class="advantage-item">
+              <div class="icon-bg">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                  />
+                </svg>
+              </div>
+              <h4>النظم البيئية في الصميم</h4>
+              <p>مراقبة أذكى من أجل غدٍ أكثر مرونة واخضرارًا.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <div class="logo">
+              <img
+                src="./css/logo.svg"
+                alt="شعار ForestsGuard"
+                style="height: 72px"
+                class="h-8 w-8"
+              />
+              ForstsGuard
+            </div>
+            <p>
+              حماية الغابات من خلال تقنية الذكاء الاصطناعي المتقدمة للكشف المبكر
+              عن الحرائق والتنبؤ بها. نجعل كوكبنا أكثر أمانًا، غابة تلو الأخرى.
+            </p>
+            <div class="newsletter">
+              <h4>ابق على اطلاع</h4>
+              <div class="newsletter-form">
+                <input type="email" placeholder="عنوان بريدك الإلكتروني" />
+                <button type="submit" class="btn-subscribe">اشتراك</button>
+              </div>
+            </div>
+          </div>
+          <div class="footer-links">
+            <div>
+              <p><strong>التنقل</strong></p>
+              <ul>
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href=".problems">المشاكل</a></li>
+                <li><a href=".solution">الحل</a></li>
+                <li><a href=".features">الميزات</a></li>
+                <li><a href=".how-it-works">كيف يعمل</a></li>
+                <li><a href=".advantages">المزايا</a></li>
+              </ul>
+            </div>
+            <div>
+              <p><strong>الخدمات</strong></p>
+              <ul>
+                <li><a href="/frontend/prediction.html">التنبؤ بالحرائق</a></li>
+                <li><a href="/frontend/detection.html">كشف الحرائق</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer-middle">
+          <div class="footer-badges">
+            <div class="badge">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1Z"
+                  fill="#1DB954"
+                />
+              </svg>
+              <span>آمن وخاص</span>
+            </div>
+            <div class="badge">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20M16.24,7.76C15.07,6.58 13.53,6 12,6V12L7.76,16.24C10.1,18.58 13.9,18.58 16.24,16.24C18.59,13.9 18.59,10.1 16.24,7.76Z"
+                  fill="#1DB954"
+                />
+              </svg>
+              <span>مراقبة 24/7</span>
+            </div>
+            <div class="badge">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M17.75,4.09L15.22,6.03L16.13,9.09L13.5,7.28L10.87,9.09L11.78,6.03L9.25,4.09L12.44,4L13.5,1L14.56,4L17.75,4.09M21.25,11L19.61,12.25L20.2,14.23L18.5,13.06L16.8,14.23L17.39,12.25L15.75,11L17.81,10.95L18.5,9L19.19,10.95L21.25,11M18.97,15.95C19.8,15.87 20.69,17.05 20.16,17.8C19.84,18.25 19.5,18.67 19.08,19.07C15.17,23 8.84,23 4.94,19.07C1.03,15.17 1.03,8.83 4.94,4.93C5.34,4.53 5.76,4.17 6.21,3.85C6.96,3.32 8.14,4.21 8.06,5.04C7.79,7.9 8.75,10.87 10.95,13.06C13.14,15.26 16.1,16.22 18.97,15.95M17.33,17.97C14.5,17.81 11.7,16.64 9.53,14.5C7.36,12.31 6.2,9.5 6.04,6.68C3.23,9.82 3.34,14.64 6.35,17.66C9.37,20.67 14.19,20.78 17.33,17.97Z"
+                  fill="#1DB954"
+                />
+              </svg>
+              <span>مدعوم بالذكاء الاصطناعي</span>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© ForstsGuard 2025. جميع الحقوق محفوظة.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="js/main.js"></script>
+  </body>
+</html>

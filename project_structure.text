@@ -1,0 +1,44 @@
+- .gitignore
+- backend
+  - app.py
+  - config.py
+  - models
+    - fire_detection_model.pt
+    - fire_detection_model.pth
+    - __pycache__
+      - forest_fire_prediction.cpython-311.pyc
+  - processed
+  - processed_videos
+  - requirements.txt
+  - services
+    - prediction_service.py
+    - yolo_service.py
+    - __init__.py
+  - uploads
+  - __pycache__
+    - app.cpython-311.pyc
+- frontend
+  - ar_detection.html
+  - ar_index.html
+  - ar_prediction.html
+  - css
+    - bg1.jpg
+    - bg2.jpg
+    - bg3.jpg
+    - logo.svg
+    - styles.css
+  - detection.html
+  - fr_detection.html
+  - fr_index.html
+  - fr_prediction.html
+  - index.html
+  - js
+    - detection.js
+    - main.js
+    - prediction.js
+  - prediction.html
+- logo
+  - logo-black.svg
+  - logo.png
+  - logo.svg
+- project_structure.text

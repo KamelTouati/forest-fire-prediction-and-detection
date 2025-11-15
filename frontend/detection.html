@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ForstsGuard - Forest Fire Prediction & Detection</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <nav>
+          <div class="logo">
+            <img
+              src="./css/logo.svg"
+              alt="ForestsGuard Logo"
+              style="height: 72px"
+              class="h-8 w-8"
+            />
+
+            ForstsGuard
+          </div>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="prediction.html">Prediction</a></li>
+            <li><a href="detection.html">Detection</a></li>
+          </ul>
+          <!-- <div class="language-selector">
+            <button class="lang-btn">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M12.87 15.07L10.33 12.54L12.87 10.01C13.26 9.62 13.26 9 12.87 8.61L12.16 7.9C11.77 7.51 11.14 7.51 10.75 7.9L7.49 11.16C7.1 11.55 7.1 12.18 7.49 12.57L10.75 15.83C11.14 16.22 11.77 16.22 12.16 15.83L12.87 15.07ZM21 12C21 16.97 16.97 21 12 21C7.03 21 3 16.97 3 12C3 7.03 7.03 3 12 3C16.97 3 21 7.03 21 12ZM19 12C19 8.13 15.87 5 12 5C8.13 5 5 8.13 5 12C5 15.87 8.13 19 12 19C15.87 19 19 15.87 19 12Z"
+                  fill="#1DB954"
+                />
+              </svg>
+              English
+            </button>
+            <div class="lang-dropdown">
+              <div class="lang-option" data-lang="en">English</div>
+              <div class="lang-option" data-lang="fr">Français</div>
+              <div class="lang-option" data-lang="ar">العربية</div>
+            </div>
+          </div> -->
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="detection-section">
+        <div class="container">
+          <h1>Forest Fire Detection</h1>
+          <p class="section-description">
+            Upload an image or video to detect forest fires using our advanced AI model.
+          </p>
+
+          <div class="detection-container">
+            <div class="upload-container">
+              <h3>Upload Media</h3>
+              <div class="upload-area">
+                <input type="file" id="file-upload" accept="image/*,video/*" class="hidden-input" />
+                <label for="file-upload" class="drop-zone">
+                  <div class="upload-icon">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M19.35,10.04C18.67,6.59 15.64,4 12,4C9.11,4 6.6,5.64 5.35,8.04C2.34,8.36 0,10.91 0,14A6,6 0 0,0 6,20H19A5,5 0 0,0 24,15C24,12.36 21.95,10.22 19.35,10.04M19,18H6A4,4 0 0,1 2,14C2,11.95 3.53,10.24 5.56,10.03L6.63,9.92L7.13,8.97C8.08,7.14 9.94,6 12,6C14.62,6 16.88,7.86 17.39,10.43L17.69,11.93L19.22,12.04C20.78,12.14 22,13.45 22,15A3,3 0 0,1 19,18M8,13H10.55V16H13.45V13H16L12,9L8,13Z" />
+                    </svg>
+                  </div>
+                  <div class="upload-text">
+                    <p>Drag and drop your file here or click to browse</p>
+                    <p class="upload-hint">Supports images (JPG, PNG) and videos (MP4)</p>
+                  </div>
+                </label>
+                <p id="file-name" class="file-name"></p>
+              </div>
+              <button id="detect-btn" class="btn btn-primary" disabled>Detect Fire</button>
+            </div>
+
+            <div class="preview-container">
+              <h3>Preview</h3>
+              <div id="media-container" class="media-preview">
+                <div class="placeholder-message">
+                  <p>Your uploaded media will appear here</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="results-container" class="results-container hidden">
+            <!-- Results Grid - Always visible after upload -->
+            <div class="results-grid">
+              <div class="original-media">
+                <h4>Original</h4>
+                <div id="original-media-container" class="media-display"></div>
+              </div>
+              <div class="processed-media">
+                <h4>Processed</h4>
+                <div id="processed-media-container" class="media-display"></div>
+              </div>
+            </div>
+            
+            <!-- Loading Indicator -->
+            <div id="loading" class="loading-indicator hidden">
+              <div class="spinner"></div>
+              <p>Processing your media...</p>
+              <div id="progress-bar" class="progress-bar">
+                <div id="progress" class="progress"></div>
+              </div>
+            </div>
+
+            <!-- Detection Results -->
+            <div id="results" class="results-content hidden">
+              <div class="detection-info">
+                <h4>Detections</h4>
+                <ul id="detections-list" class="detections-list"></ul>
+              </div>
+            </div>
+
+            <div id="error-message" class="error-message hidden"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <div class="logo">
+              <img
+                src="./css/logo.svg"
+                alt="ForestsGuard Logo"
+                style="height: 72px"
+                class="h-8 w-8"
+              />
+              ForstsGuard
+            </div>
+            <p>
+              Protecting forests through advanced AI technology for early fire
+              detection and prediction. Making our planet safer, one forest at a
+              time.
+            </p>
+            <div class="newsletter">
+              <h4>Stay Updated</h4>
+              <div class="newsletter-form">
+                <input type="email" placeholder="Your email address" />
+                <button type="submit" class="btn-subscribe">Subscribe</button>
+              </div>
+            </div>
+          </div>
+          <div class="footer-links">
+            <div>
+              <p><strong>Navigation</strong></p>
+              <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href=".problems">Problems</a></li>
+                <li><a href=".solution">Solution</a></li>
+                <li><a href=".features">Features</a></li>
+                <li><a href=".how-it-works">How It Works</a></li>
+                <li><a href=".advantages">Advantages</a></li>
+              </ul>
+            </div>
+            <div>
+              <p><strong>Services</strong></p>
+              <ul>
+                <li><a href="/frontend/prediction.html">Fire Prediction</a></li>
+                <li><a href="/frontend/detection.html">Fire Detection</a></li>
+              </ul>
+            </div>
+            <div>
+              <p><strong>Contact Us</strong></p>
+              <ul>
+                <li>
+                  <a href="mailto:contact@forstsguard.io"
+                    >contact@forstsguard.io</a
+                  >
+                </li>
+                <li><a href="tel:+213770064513">+213 770 06 45 13</a></li>
+                <li class="address">
+                  123 Forest Avenue<br />Green City, Earth 12345
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer-middle">
+          <div class="footer-badges">
+            <div class="badge">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1Z"
+                  fill="#1DB954"
+                />
+              </svg>
+              <span>Secure & Private</span>
+            </div>
+            <div class="badge">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20M16.24,7.76C15.07,6.58 13.53,6 12,6V12L7.76,16.24C10.1,18.58 13.9,18.58 16.24,16.24C18.59,13.9 18.59,10.1 16.24,7.76Z"
+                  fill="#1DB954"
+                />
+              </svg>
+              <span>24/7 Monitoring</span>
+            </div>
+            <div class="badge">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M17.75,4.09L15.22,6.03L16.13,9.09L13.5,7.28L10.87,9.09L11.78,6.03L9.25,4.09L12.44,4L13.5,1L14.56,4L17.75,4.09M21.25,11L19.61,12.25L20.2,14.23L18.5,13.06L16.8,14.23L17.39,12.25L15.75,11L17.81,10.95L18.5,9L19.19,10.95L21.25,11M18.97,15.95C19.8,15.87 20.69,17.05 20.16,17.8C19.84,18.25 19.5,18.67 19.08,19.07C15.17,23 8.84,23 4.94,19.07C1.03,15.17 1.03,8.83 4.94,4.93C5.34,4.53 5.76,4.17 6.21,3.85C6.96,3.32 8.14,4.21 8.06,5.04C7.79,7.9 8.75,10.87 10.95,13.06C13.14,15.26 16.1,16.22 18.97,15.95M17.33,17.97C14.5,17.81 11.7,16.64 9.53,14.5C7.36,12.31 6.2,9.5 6.04,6.68C3.23,9.82 3.34,14.64 6.35,17.66C9.37,20.67 14.19,20.78 17.33,17.97Z"
+                  fill="#1DB954"
+                />
+              </svg>
+              <span>AI-Powered</span>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© ForstsGuard 2025. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="js/detection.js"></script>
+  </body>
+</html>

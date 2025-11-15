@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prédiction d'Incendie - Système de Surveillance des Feux de Forêt</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="bg-gray-100 font-sans">
+    <!-- Navigation -->
+    <header>
+      <div class="container">
+        <nav>
+          <div class="logo">
+            <img
+              src="./css/logo.svg"
+              alt="Logo ForestsGuard"
+              style="height: 72px"
+            />
+            ForstsGuard
+          </div>
+          <ul>
+            <li><a href="fr_index.html">Accueil</a></li>
+            <li><a href="fr_prediction.html">Prédiction</a></li>
+            <li><a href="fr_detection.html">Détection</a></li>
+          </ul>
+          <!-- <div class="language-selector">
+            <button class="lang-btn">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M12.87 15.07L10.33 12.54L12.87 10.01C13.26 9.62 13.26 9 12.87 8.61L12.16 7.9C11.77 7.51 11.14 7.51 10.75 7.9L7.49 11.16C7.1 11.55 7.1 12.18 7.49 12.57L10.75 15.83C11.14 16.22 11.77 16.22 12.16 15.83L12.87 15.07ZM21 12C21 16.97 16.97 21 12 21C7.03 21 3 16.97 3 12C3 7.03 7.03 3 12 3C16.97 3 21 7.03 21 12ZM19 12C19 8.13 15.87 5 12 5C8.13 5 5 8.13 5 12C5 15.87 8.13 19 12 19C15.87 19 19 15.87 19 12Z"
+                  fill="#1DB954"
+                />
+              </svg>
+              Français
+            </button>
+            <div class="lang-dropdown">
+              <div class="lang-option" data-lang="en">English</div>
+              <div class="lang-option" data-lang="fr">Français</div>
+              <div class="lang-option" data-lang="ar">العربية</div>
+            </div>
+          </div> -->
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-8">
+      <h1 class="text-3xl font-bold text-center text-gray-800 mb-8">
+        Prédiction du Risque d'Incendie de Forêt
+      </h1>
+
+      <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+        <h2 class="text-xl font-bold mb-4">Saisir les Données Environnementales</h2>
+        <p class="text-gray-600 mb-4">
+          Fournissez des données environnementales pour prédire le risque d'incendies de forêt dans votre région.
+        </p>
+
+        <form id="prediction-form" class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label
+                for="date"
+                class="block text-sm font-medium text-gray-700 mb-1"
+                >Date</label
+              >
+              <input
+                type="date"
+                id="date"
+                name="date"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
+                required
+              />
+            </div>
+
+            <div>
+              <label
+                for="temperature"
+                class="block text-sm font-medium text-gray-700 mb-1"
+                >Température (°C)</label
+              >
+              <input
+                type="number"
+                id="temperature"
+                name="temperature"
+                step="0.1"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
+                required
+              />
+            </div>
+
+            <div>
+              <label
+                for="max_temperature"
+                class="block text-sm font-medium text-gray-700 mb-1"
+                >Température Maximale (°C)</label
+              >
+              <input
+                type="number"
+                id="max_temperature"
+                name="max_temperature"
+                step="0.1"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
+                required
+              />
+            </div>
+
+            <div>
+              <label
+                for="min_temperature"
+                class="block text-sm font-medium text-gray-700 mb-1"
+                >Température Minimale (°C)</label
+              >
+              <input
+                type="number"
+                id="min_temperature"
+                name="min_temperature"
+                step="0.1"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
+                required
+              />
+            </div>
+
+            <div>
+              <label
+                for="humidity"
+                class="block text-sm font-medium text-gray-700 mb-1"
+                >Humidité (%)</label
+              >
+              <input
+                type="number"
+                id="humidity"
+                name="humidity"
+                min="0"
+                max="100"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
+                required
+              />
+            </div>
+
+            <div>
+              <label
+                for="wind_speed"
+                class="block text-sm font-medium text-gray-700 mb-1"
+                >Vitesse du Vent (km/h)</label
+              >
+              <input
+                type="number"
+                id="wind_speed"
+                name="wind_speed"
+                step="0.1"
+                min="0"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
+                required
+              />
+            </div>
+
+            <div>
+              <label
+                for="precipitation"
+                class="block text-sm font-medium text-gray-700 mb-1"
+                >Précipitations (mm)</label
+              >
+              <input
+                type="number"
+                id="precipitation"
+                name="precipitation"
+                step="0.1"
+                min="0"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
+                required
+              />
+            </div>
+
+            <div>
+              <label
+                for="pressure"
+                class="block text-sm font-medium text-gray-700 mb-1"
+                >Pression (hPa)</label
+              >
+              <input
+                type="number"
+                id="pressure"
+                name="pressure"
+                step="0.1"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
+                required
+              />
+            </div>
+
+            <div>
+              <label
+                for="forest_density"
+                class="block text-sm font-medium text-gray-700 mb-1"
+                >Densité de la Forêt</label
+              >
+              <select
+                id="forest_density"
+                name="forest_density"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
+                required
+              >
+                <option value="">Sélectionner la densité</option>
+                <option value="low">Faible</option>
+                <option value="medium">Moyenne</option>
+                <option value="high">Élevée</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex justify-center mt-6">
+            <button
+              type="submit"
+              class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-6 rounded-lg transition duration-300"
+            >
+              Prédire le Risque d'Incendie
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div
+        id="results-container"
+        class="bg-white rounded-lg shadow-md p-6 hidden"
+      >
+        <h2 class="text-xl font-bold mb-4">Résultats de la Prédiction</h2>
+
+        <div id="loading" class="text-center py-8 hidden">
+          <div
+            class="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-600"
+          ></div>
+          <p class="mt-2 text-gray-600">Traitement en cours...</p>
+        </div>
+
+        <div id="results" class="hidden">
+          <div class="flex flex-col md:flex-row md:space-x-8">
+            <div class="w-full md:w-1/2 mb-6 md:mb-0">
+              <div class="bg-gray-100 p-6 rounded-lg">
+                <h3 class="font-bold text-lg mb-4">Évaluation du Risque d'Incendie</h3>
+
+                <div class="mb-4">
+                  <div class="flex justify-between mb-1">
+                    <span class="text-sm font-medium text-gray-700"
+                      >Probabilité de Risque d'Incendie</span
+                    >
+                    <span
+                      id="risk-probability"
+                      class="text-sm font-medium text-gray-700"
+                      >0%</span
+                    >
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div
+                      id="risk-probability-bar"
+                      class="bg-red-600 h-2.5 rounded-full"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <p class="text-sm font-medium text-gray-700 mb-2">
+                    Niveau de Risque :
+                  </p>
+                  <p id="risk-level" class="text-2xl font-bold">-</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-full md:w-1/2">
+              <div class="bg-gray-100 p-6 rounded-lg">
+                <h3 class="font-bold text-lg mb-4">Aperçus du Modèle</h3>
+
+                <div class="space-y-4">
+                  <div>
+                    <p class="text-sm font-medium text-gray-700 mb-1">
+                      Risque de Clustering K-Means :
+                    </p>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                      <div
+                        id="kmeans-risk-bar"
+                        class="bg-blue-600 h-2.5 rounded-full"
+                        style="width: 0%"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p class="text-sm font-medium text-gray-700 mb-1">
+                      Risque du Modèle de Mélange Gaussien :
+                    </p>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                      <div
+                        id="gmm-risk-bar"
+                        class="bg-green-600 h-2.5 rounded-full"
+                        style="width: 0%"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p class="text-sm font-medium text-gray-700 mb-1">
+                      Risque de Détection d'Anomalie :
+                    </p>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                      <div
+                        id="anomaly-risk-bar"
+                        class="bg-yellow-600 h-2.5 rounded-full"
+                        style="width: 0%"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <h3 class="font-bold text-lg mb-2">Recommandations :</h3>
+            <div
+              id="recommendations"
+              class="p-4 rounded-lg border border-gray-300"
+            >
+              <!-- Les recommandations seront affichées ici -->
+            </div>
+          </div>
+        </div>
+
+        <div id="error-message" class="text-red-600 py-4 hidden"></div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+  <footer id="contact">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <div class="logo">
+              <img
+                src="./css/logo.svg"
+                alt="Logo ForestsGuard"
+                style="height: 72px"
+                class="h-8 w-8"
+              />
+              ForstsGuard
+            </div>
+            <p>
+              Protéger les forêts grâce à une technologie d'IA avancée pour la
+              détection et la prédiction précoces des incendies. Rendre notre
+              planète plus sûre, une forêt à la fois.
+            </p>
+            <div class="newsletter">
+              <h4>Restez Informé</h4>
+              <div class="newsletter-form">
+                <input type="email" placeholder="Votre adresse e-mail" />
+                <button type="submit" class="btn-subscribe">S'abonner</button>
+              </div>
+            </div>
+          </div>
+          <div class="footer-links">
+            <div>
+              <p><strong>Navigation</strong></p>
+              <ul>
+                <li><a href="#">Accueil</a></li>
+                <li><a href=".problems">Problèmes</a></li>
+                <li><a href=".solution">Solution</a></li>
+                <li><a href=".features">Fonctionnalités</a></li>
+                <li><a href=".how-it-works">Comment Ça Marche</a></li>
+                <li><a href=".advantages">Avantages</a></li>
+              </ul>
+            </div>
+            <div>
+              <p><strong>Services</strong></p>
+              <ul>
+                <li>
+                  <a href="/frontend/prediction.html">Prédiction d'Incendie</a>
+                </li>
+                <li>
+                  <a href="/frontend/detection.html">Détection d'Incendie</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer-middle">
+          <div class="footer-badges">
+            <div class="badge">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1Z"
+                  fill="#1DB954"
+                />
+              </svg>
+              <span>Sécurisé & Privé</span>
+            </div>
+            <div class="badge">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20M16.24,7.76C15.07,6.58 13.53,6 12,6V12L7.76,16.24C10.1,18.58 13.9,18.58 16.24,16.24C18.59,13.9 18.59,10.1 16.24,7.76Z"
+                  fill="#1DB954"
+                />
+              </svg>
+              <span>Surveillance 24/7</span>
+            </div>
+            <div class="badge">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M17.75,4.09L15.22,6.03L16.13,9.09L13.5,7.28L10.87,9.09L11.78,6.03L9.25,4.09L12.44,4L13.5,1L14.56,4L17.75,4.09M21.25,11L19.61,12.25L20.2,14.23L18.5,13.06L16.8,14.23L17.39,12.25L15.75,11L17.81,10.95L18.5,9L19.19,10.95L21.25,11M18.97,15.95C19.8,15.87 20.69,17.05 20.16,17.8C19.84,18.25 19.5,18.67 19.08,19.07C15.17,23 8.84,23 4.94,19.07C1.03,15.17 1.03,8.83 4.94,4.93C5.34,4.53 5.76,4.17 6.21,3.85C6.96,3.32 8.14,4.21 8.06,5.04C7.79,7.9 8.75,10.87 10.95,13.06C13.14,15.26 16.1,16.22 18.97,15.95M17.33,17.97C14.5,17.81 11.7,16.64 9.53,14.5C7.36,12.31 6.2,9.5 6.04,6.68C3.23,9.82 3.34,14.64 6.35,17.66C9.37,20.67 14.19,20.78 17.33,17.97Z"
+                  fill="#1DB954"
+                />
+              </svg>
+              <span>Propulsé par l'IA</span>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© ForstsGuard 2025. Tous droits réservés.</p>
+        </div>
+      </div>
+    </footer>
+
+
+    <script src="js/prediction.js"></script>
+  </body>
+</html>
